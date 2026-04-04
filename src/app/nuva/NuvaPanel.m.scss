@@ -1,0 +1,344 @@
+@use '../variables.scss' as *;
+
+.panel {
+  position: fixed;
+  top: var(--header-height);
+  right: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 100vw;
+  background: var(--theme-body-bg, #111);
+  border-left: 1px solid var(--theme-dim-border, rgba(255, 255, 255, 0.1));
+  display: flex;
+  flex-direction: column;
+  z-index: $tempContainerZindex + 1;
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.4);
+
+  @include phone-portrait {
+    width: 100vw;
+    border-left: none;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--theme-dim-border, rgba(255, 255, 255, 0.1));
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--theme-text, #fff);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.modelSelect {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  color: var(--theme-text-secondary, rgba(255, 255, 255, 0.6));
+  font-size: 0.72rem;
+  padding: 3px 6px;
+  cursor: pointer;
+
+  &:focus {
+    outline: 1px solid var(--theme-accent-primary);
+  }
+
+  option {
+    background: #1a1a1a;
+  }
+}
+
+.headerActions {
+  display: flex;
+  gap: 4px;
+}
+
+.iconBtn {
+  background: none;
+  border: none;
+  color: var(--theme-text-secondary, rgba(255, 255, 255, 0.5));
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  transition: color 0.15s, background 0.15s;
+
+  &:hover {
+    color: var(--theme-text, #fff);
+    background: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px;
+  color: var(--theme-text-secondary, rgba(255, 255, 255, 0.5));
+  text-align: center;
+}
+
+.emptyTitle {
+  font-size: 1.1rem;
+  color: var(--theme-text, #fff);
+  font-weight: 600;
+}
+
+.suggestedPrompts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.promptTile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 10px 14px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--theme-text, #fff);
+  font-size: 0.85rem;
+  line-height: 1.4;
+  transition: background 0.15s, border-color 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--theme-accent-primary);
+  }
+
+  .promptCategory {
+    font-size: 0.72rem;
+    color: var(--theme-accent-primary);
+    margin-bottom: 2px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.messageRole {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--theme-text-secondary, rgba(255, 255, 255, 0.4));
+}
+
+.messageBubble {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--theme-text, #fff);
+  white-space: pre-wrap;
+  word-break: break-word;
+
+  .message[data-role='user'] & {
+    background: rgba(var(--theme-accent-primary-rgb, 100, 149, 237), 0.15);
+  }
+}
+
+.cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  background: var(--theme-accent-primary, #6495ed);
+  vertical-align: text-bottom;
+  margin-left: 1px;
+  animation: blink 0.9s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.error {
+  background: rgba(220, 38, 38, 0.12);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: #fca5a5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.retryBtn {
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(220, 38, 38, 0.4);
+  border-radius: 4px;
+  color: #fca5a5;
+  cursor: pointer;
+  font-size: 0.78rem;
+  padding: 3px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    background: rgba(220, 38, 38, 0.35);
+  }
+}
+
+.inputArea {
+  padding: 10px 12px;
+  border-top: 1px solid var(--theme-dim-border, rgba(255, 255, 255, 0.1));
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.textarea {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  color: var(--theme-text, #fff);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding: 8px 12px;
+  resize: none;
+  min-height: 40px;
+  max-height: 160px;
+  font-family: inherit;
+  transition: border-color 0.15s;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--theme-accent-primary);
+  }
+}
+
+.sendBtn {
+  background: var(--theme-accent-primary, #6495ed);
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.88rem;
+  padding: 8px 14px;
+  height: 40px;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+
+  &:hover:not(:disabled) {
+    opacity: 0.85;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.nuvaButton {
+  position: relative;
+}
+
+.streamingDot {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--theme-accent-primary, #6495ed);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+// ---------------------------------------------------------------------------
+// Inline item cards
+// ---------------------------------------------------------------------------
+
+.itemCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  padding: 3px 8px 3px 4px;
+  margin: 1px 2px;
+  vertical-align: middle;
+  cursor: default;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.itemCardIcon {
+  width: 28px;
+  height: 28px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.itemCardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.itemCardName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--theme-text, #fff);
+  line-height: 1.2;
+}
+
+.itemCardMeta {
+  font-size: 0.72rem;
+  color: var(--theme-text-secondary, rgba(255, 255, 255, 0.5));
+  line-height: 1.2;
+}
+
+.itemCardMissing {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.3);
+  font-style: italic;
+}

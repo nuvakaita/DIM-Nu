@@ -248,6 +248,7 @@ export default function SettingsPage() {
     $featureFlags.elgatoStreamDeck && !isPhonePortrait
       ? { id: 'stream-deck', title: 'Elgato Stream Deck' }
       : undefined,
+    { id: 'nuva', title: 'Nuva Mode' },
     { id: 'troubleshooting', title: t('Settings.Troubleshooting') },
   ]);
 
@@ -635,6 +636,31 @@ export default function SettingsPage() {
           <Spreadsheets />
 
           {$featureFlags.elgatoStreamDeck && !isPhonePortrait && <StreamDeckSettings />}
+
+          <section id="nuva">
+            <h2>Nuva Mode</h2>
+            <div className={styles.setting}>
+              <label htmlFor="nuvaApiKey">Anthropic API Key</label>
+              <input
+                type="password"
+                id="nuvaApiKey"
+                name="nuvaApiKey"
+                value={settings.nuvaApiKey ?? ''}
+                placeholder="sk-ant-..."
+                autoComplete="off"
+                spellCheck={false}
+                onChange={(e) => setSetting('nuvaApiKey', e.target.value || undefined)}
+                style={{ width: '100%', maxWidth: 400, fontFamily: 'monospace' }}
+              />
+              <div className={styles.fineprint}>
+                Your Anthropic API key for Nuva Mode. Get one at{' '}
+                <a href="https://console.anthropic.com/" target="_blank" rel="noreferrer">
+                  console.anthropic.com
+                </a>
+                . The key is stored locally and sent directly to the Anthropic API from your browser.
+              </div>
+            </div>
+          </section>
 
           <section id="troubleshooting">
             <h2>{t('Settings.Troubleshooting')}</h2>

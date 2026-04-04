@@ -27,6 +27,7 @@ import ClickOutside from '../dim-ui/ClickOutside';
 import ExternalLink from '../dim-ui/ExternalLink';
 import SearchFilter from '../search/SearchFilter';
 import WhatsNewLink from '../whats-new/WhatsNewLink';
+import NuvaButton from '../nuva/NuvaButton';
 import AppInstallBanner from './AppInstallBanner';
 import * as styles from './Header.m.scss';
 import MenuBadge from './MenuBadge';
@@ -368,6 +369,7 @@ export default function Header() {
               </span>
             )}
             {streamDeckEnabled && <StreamDeckButton />}
+            <NuvaButton className={styles.menuItem} />
             <RefreshButton className={styles.menuItem} />
             {!isPhonePortrait && (
               <Link className={styles.menuItem} to="/settings" title={t('Settings.Settings')}>

@@ -1,6 +1,7 @@
 import { currentAccountSelector } from 'app/accounts/selectors';
 import { clarity } from 'app/clarity/reducer';
 import { inGameLoadouts } from 'app/loadout/ingame/reducer';
+import { nuva } from 'app/nuva/nuva-reducer';
 import { streamDeck } from 'app/stream-deck/reducer';
 import { vendors } from 'app/vendors/reducer';
 import { Reducer, combineReducers } from 'redux';
@@ -30,6 +31,7 @@ const reducer: Reducer<RootState> = (state, action) => {
     clarity,
     inGameLoadouts,
     streamDeck,
+    nuva,
     // Dummy reducer to get the types to work
     dimApi: (state: DimApiState = dimApiInitialState) => state,
   });

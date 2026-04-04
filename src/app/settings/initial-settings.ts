@@ -11,6 +11,10 @@ import { defaultLanguage, DimLanguage } from 'app/i18n';
  */
 export interface Settings extends DimApiSettings {
   language: DimLanguage;
+  /** Anthropic API key for Nuva Mode */
+  nuvaApiKey?: string;
+  /** Model ID for Nuva Mode (default: claude-sonnet-4-6) */
+  nuvaModel?: string;
 }
 
 export const initialSettingsState: Settings = {

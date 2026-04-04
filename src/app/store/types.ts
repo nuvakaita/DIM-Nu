@@ -1,4 +1,5 @@
 import type { ClarityState } from 'app/clarity/reducer';
+import type { NuvaState } from 'app/nuva/nuva-reducer';
 import type { StreamDeckState } from 'app/stream-deck/reducer';
 import type { VendorsState } from 'app/vendors/reducer';
 import type { AnyAction } from 'redux';
@@ -30,6 +31,7 @@ export interface RootState {
   readonly dimApi: DimApiState;
   readonly clarity: ClarityState;
   readonly inGameLoadouts: InGameLoadoutState;
+  readonly nuva: NuvaState;
 }
 
 export type ThunkResult<R = void> = ThunkAction<Promise<R>, RootState, undefined, AnyAction>;

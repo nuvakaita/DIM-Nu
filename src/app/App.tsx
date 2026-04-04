@@ -18,6 +18,7 @@ import NotificationsContainer from './notifications/NotificationsContainer';
 import DefaultAccount from './shell/DefaultAccount';
 import Destiny from './shell/Destiny';
 import GATracker from './shell/GATracker';
+import NuvaPanel from './nuva/NuvaPanel';
 import Header from './shell/Header';
 import ScrollToTop from './shell/ScrollToTop';
 import SneakyUpdates from './shell/SneakyUpdates';
@@ -58,6 +59,7 @@ export default function App() {
       <SneakyUpdates />
       <ClickOutsideRoot>
         <Header />
+        <NuvaPanel />
         <PageLoading />
         <ErrorBoundary name="DIM Code">
           <Suspense fallback={<ShowPageLoading message={t('Loading.Code')} />}>
